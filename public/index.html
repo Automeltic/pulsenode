@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseNode</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">PulseNode</div>
+    <div class="nav-actions">
+      <button id="newDocBtn" class="btn btn-primary">+ New Document</button>
+      <span id="connectionStatus" class="status-badge">Disconnected</span>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Documents</h3>
+        <ul id="docList" class="doc-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <h3>Collaborators</h3>
+        <ul id="collabList" class="collab-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <h3>Plugins</h3>
+        <ul id="pluginList" class="plugin-list"></ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div id="welcomeScreen" class="welcome">
+        <h1>Welcome to PulseNode</h1>
+        <p>Select a document or create a new one to start collaborating in real-time.</p>
+      </div>
+
+      <div id="editorView" class="editor-view hidden">
+        <div class="editor-header">
+          <input type="text" id="docTitle" class="doc-title-input" placeholder="Document title...">
+          <select id="docType" class="doc-type-select">
+            <option value="text">Text</option>
+            <option value="markdown">Markdown</option>
+            <option value="json">JSON</option>
+            <option value="code">Code</option>
+          </select>
+          <button id="saveVersionBtn" class="btn btn-secondary">Save Version</button>
+          <button id="versionsBtn" class="btn btn-secondary">Versions</button>
+        </div>
+        <div class="editor-body">
+          <textarea id="editor" class="editor" placeholder="Start typing..."></textarea>
+          <div id="previewPane" class="preview-pane hidden"></div>
+        </div>
+        <div class="editor-footer">
+          <span id="docStats" class="doc-stats">Words: 0 | Chars: 0 | Lines: 0</span>
+          <span id="docVersion" class="doc-version">v1</span>
+        </div>
+      </div>
+
+      <div id="commentsPanel" class="comments-panel hidden">
+        <h3>Comments</h3>
+        <div id="commentsList" class="comments-list"></div>
+        <div class="comment-input-area">
+          <textarea id="commentInput" placeholder="Add a comment..." rows="2"></textarea>
+          <button id="addCommentBtn" class="btn btn-primary btn-sm">Comment</button>
+        </div>
+      </div>
+
+      <div id="analyticsPanel" class="analytics-panel hidden">
+        <h3>Live Analytics</h3>
+        <div id="analyticsContent" class="analytics-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="versionsModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Version History</h2>
+        <button id="closeVersionsModal" class="btn-close">&times;</button>
+      </div>
+      <div id="versionsList" class="versions-list"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

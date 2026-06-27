@@ -1,0 +1,19 @@
+{
+  "name": "pulsenode",
+  "version": "1.0.0",
+  "description": "Real-time collaboration platform for co-editing documents, code, and data dashboards",
+  "main": "src/server/index.js",
+  "scripts": {
+    "start": "node src/server/index.js",
+    "dev": "node --watch src/server/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:watch": "node --watch --test tests/*.test.js"
+  },
+  "keywords": ["collaboration", "realtime", "websocket", "editor", "plugin"],
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.16.0",
+    "diff-match-patch": "^1.0.5",
+    "uuid": "^9.0.0"
+  }
+}
